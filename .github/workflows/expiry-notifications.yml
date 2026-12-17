@@ -1,0 +1,19 @@
+name: Daily CERTISHIELD expiry notifications
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger secured Supabase notification worker
+        env:
+          CRON_SECRET: ${{ secrets.CERTISHIELD_CRON_SECRET }}
+        run: |
+          test -n "$CRON_SECRET"
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://vsfjyeylebjtgvrmmohj.supabase.co/functions/v1/scheduled-expiry-notifications" \
+            -H "x-cron-secret: $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{}'
