@@ -100,3 +100,8 @@
 .inviteForm .primary{min-height:46px}
 .inviteForm .muted{font-size:12px;color:#758197;line-height:1.6}
 @media(max-width:640px){.inviteForm{grid-template-columns:1fr}.inviteForm h3,.inviteForm .muted{grid-column:auto}}
+
+.extractionResult{margin:12px 0;padding:14px 16px;border:1px solid #dce5f2;border-radius:12px;background:#f8faff;color:#25324a}
+.extractionResult summary{cursor:pointer;font-weight:650;font-size:13px}
+.extractionResult pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:11px;line-height:1.5;background:#fff;padding:12px;border-radius:8px}
+.extractionResult p{color:#b42318;font-size:12px}
