@@ -90,3 +90,5 @@
 @media(prefers-reduced-motion:reduce){
  .content:before,.content:after,.metricIcon,.brandIcon,.brandIcon:before,.primary:after,.donut,.donut:after{animation:none!important}
 }
+
+.docReview{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:82px}.docReview small{font-size:9px;font-weight:700;padding:3px 7px;border-radius:12px}.reviewOk{color:#21835f;background:#eaf8f2}.reviewBad{color:#bd4d49;background:#fff0ef}.reviewPending{color:#a27a31;background:#fff6e7}
