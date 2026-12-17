@@ -126,7 +126,7 @@ drop policy if exists "users add themselves as initial owner" on public.organiza
 create policy "users add themselves as initial owner" on public.organization_members
 for insert to authenticated with check (
   user_id = auth.uid() and role = 'owner'
-  and not exists (select 1 from public.organization_members m where m.organization_id = organization_id)
+  and not exists (select 1 from public.organization_members m where m.organization_id = organization_members.organization_id)
 );
 
 drop policy if exists "members read suppliers" on public.suppliers;
