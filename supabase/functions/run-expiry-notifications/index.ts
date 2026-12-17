@@ -41,7 +41,9 @@ Deno.serve(async(req)=>{
    if(prefs?.whatsapp_enabled&&prefs.whatsapp_number){
     const tokenWA=Deno.env.get("WHATSAPP_ACCESS_TOKEN"), phoneId=Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
     if(!tokenWA||!phoneId){results.push({document:d.id,channel:"whatsapp",sent:false,reason:"WhatsApp credentials missing"});continue;}
-    const wa=await fetch("https://graph.facebook.com/v21.0/"+phoneId+"/messages",{method:"POST",headers:{"Authorization":"Bearer "+tokenWA,"Content-Type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to:prefs.whatsapp_number,type:"text",text:{body:"CERTISHIELD AI : le document "+d.title+" arrive à échéance dans "+left+" jours."}})});
+    const templateName=Deno.env.get("WHATSAPP_TEMPLATE_NAME"), language=Deno.env.get("WHATSAPP_TEMPLATE_LANGUAGE")||"fr";
+    if(!templateName){results.push({document:d.id,channel:"whatsapp",sent:false,reason:"WHATSAPP_TEMPLATE_NAME missing"});continue;}
+    const wa=await fetch("https://graph.facebook.com/v21.0/"+phoneId+"/messages",{method:"POST",headers:{"Authorization":"Bearer "+tokenWA,"Content-Type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to:prefs.whatsapp_number,type:"template",template:{name:templateName,language:{code:language},components:[{type:"body",parameters:[{type:"text",text:d.title},{type:"text",text:String(left)}]}]}})});
     const payload=await wa.json(); await admin.from("notification_events").insert({organization_id,document_id:d.id,channel:"whatsapp",recipient:prefs.whatsapp_number,event_key:"J-"+left,status:wa.ok?"sent":"failed",provider_message_id:payload.messages?.[0]?.id||null,error_message:wa.ok?null:JSON.stringify(payload),sent_at:wa.ok?new Date().toISOString():null}); results.push({document:d.id,channel:"whatsapp",sent:wa.ok});
    }
   }
