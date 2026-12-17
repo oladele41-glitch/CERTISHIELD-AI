@@ -1,4 +1,5 @@
 name: Deploy CERTISHIELD AI to GitHub Pages
+# Production build: React/Vite app with Supabase public client configuration
 on:
   push:
     branches: [main]
