@@ -5,3 +5,42 @@
 @media(max-width:390px){.content{padding:20px 11px}.metrics{gap:7px}.metric>span{font-size:8px;left:50px}.metric>b{font-size:22px}.panel{padding:12px}.compliance{gap:7px}.donut{width:78px;height:78px}.donut b{font-size:21px}.legend{min-width:120px}.legend p{font-size:8px}.legend b{font-size:8px}.heading h1{font-size:22px}}
 
 .demoNotice{display:flex;align-items:center;gap:12px;padding:11px 14px;margin:-10px 0 16px;border:1px solid #f0dcae;background:#fffaf0;border-radius:9px;color:#8c6728;font-size:10px}.demoNotice b{white-space:nowrap;font-size:10px}.demoNotice span{color:#987f54;line-height:1.5}@media(max-width:600px){.demoNotice{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* CERTISHIELD motion system — restrained, purposeful interface feedback */
+@keyframes cs-enter{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes cs-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(49,94,234,0)}50%{box-shadow:0 0 0 7px rgba(49,94,234,.08)}}
+@keyframes cs-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes cs-shine{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(220%) skewX(-18deg)}}
+@keyframes cs-donut-in{from{background:conic-gradient(#31b482 0 0%,#eaf0f5 0)}to{background:conic-gradient(#31b482 0 92%,#eaf0f5 92%)}}
+.app main{animation:cs-enter .65s cubic-bezier(.2,.75,.25,1) both}
+.heading{animation:cs-enter .6s .06s both}
+.demoNotice{animation:cs-enter .6s .12s both}
+.metrics>.metric{animation:cs-enter .65s cubic-bezier(.2,.75,.25,1) both}
+.metrics>.metric:nth-child(1){animation-delay:.12s}
+.metrics>.metric:nth-child(2){animation-delay:.2s}
+.metrics>.metric:nth-child(3){animation-delay:.28s}
+.metrics>.metric:nth-child(4){animation-delay:.36s}
+.twoCol>.panel:first-child{animation:cs-enter .7s .28s both}
+.twoCol>.panel:last-child{animation:cs-enter .7s .38s both}
+.content>.panel{animation:cs-enter .7s .44s both}
+.brandIcon{position:relative;isolation:isolate;overflow:hidden}
+.brandIcon:after{content:"";position:absolute;inset:-30%;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);animation:cs-shine 5.5s ease-in-out infinite}
+.eyebrow i{animation:cs-soft-pulse 2.8s ease-in-out infinite}
+.metric,.panel{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.metric:hover,.panel:hover{transform:translateY(-3px);border-color:#dce5f7;box-shadow:0 14px 34px rgba(27,48,91,.07)}
+.primary{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.primary:after{content:"";position:absolute;inset:-20% auto -20% -40%;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg)}
+.primary:hover:after{animation:cs-shine .8s ease}
+.navButton{transition:background .2s ease,color .2s ease,transform .2s ease}
+.navButton:hover{transform:translateX(3px);background:#f4f6fb}
+.priority,.docRow,.alertRow,.tableRow{transition:background .2s ease,padding .2s ease}
+.priority:hover,.docRow:hover,.alertRow:hover,.tableRow:hover{background:#f8faff}
+.donut{animation:cs-enter .8s .38s both}
+.donut:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(49,94,234,.12);border-radius:50%;animation:cs-orbit 18s linear infinite}
+.donut>div{animation:cs-enter .55s .7s both}
+.insight{animation:cs-enter .6s .62s both}
+.modal{animation:cs-enter .28s cubic-bezier(.2,.75,.25,1) both}
+.backdrop{animation:cs-enter .18s ease both}
+@media(hover:none){.metric:hover,.panel:hover{transform:none;box-shadow:none}.navButton:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
