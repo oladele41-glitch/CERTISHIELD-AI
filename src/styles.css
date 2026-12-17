@@ -115,3 +115,9 @@
 .billingPlan ul{padding-left:18px;margin:4px 0 12px;color:#47556d;font-size:13px;line-height:2;flex:1}
 .billingPlan .primary{width:100%;justify-content:center}
 @media(max-width:760px){.billingPlans{grid-template-columns:1fr}}
+
+.notificationForm{display:grid;gap:14px;max-width:680px}
+.notificationForm .field{max-width:100%}
+.checkLine{display:flex;align-items:center;gap:10px;font-size:14px;color:#25324a}
+.checkLine input{width:18px;height:18px;accent-color:#315cdb}
+.notificationActions{display:flex;gap:10px;flex-wrap:wrap}
