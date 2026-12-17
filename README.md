@@ -89,3 +89,20 @@ Deployed Supabase Edge Functions:
 These functions are deployed, but provider integrations do not send external messages or perform AI extraction until their secrets are configured. The expiry runner still needs a scheduled invocation (e.g. Supabase Cron) after credentials are configured.
 
 Billing database records are prepared, but checkout/webhook integration is not activated. It requires a selected payment provider account and its API/webhook credentials. Do not treat subscriptions as paid/active based on client-side state.
+
+
+### Dodo Payments integration
+
+Deployed functions:
+- `create-dodo-checkout`: authenticated owner/admin endpoint; creates hosted subscription checkout sessions.
+- `dodo-webhook`: verifies Standard Webhooks signatures and synchronizes subscription lifecycle events into `organization_subscriptions` with idempotent event storage.
+
+Required Supabase Edge Function secrets:
+- `DODO_PAYMENTS_API_KEY`
+- `DODO_PAYMENTS_ENVIRONMENT` = `test_mode` or `live_mode`
+- `DODO_PRODUCT_STARTER`, `DODO_PRODUCT_STANDARD`, `DODO_PRODUCT_PRO` (Dodo product IDs)
+- `DODO_PAYMENTS_WEBHOOK_KEY`
+
+Configure a Dodo webhook endpoint to:
+`https://vsfjyeylebjtgvrmmohj.supabase.co/functions/v1/dodo-webhook`
+Subscribe to subscription lifecycle events (at minimum active, renewed, updated, cancelled, expired, failed and on_hold).
