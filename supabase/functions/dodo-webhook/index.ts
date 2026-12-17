@@ -6,7 +6,7 @@ Deno.serve(async(req)=>{
  try{
   const secret=Deno.env.get("DODO_PAYMENTS_WEBHOOK_KEY"); if(!secret)return json({error:"Webhook secret not configured"},503);
   const raw=await req.text(), wh=new Webhook(secret);
-  const verified=wh.verify(raw,{"webhook-id":req.headers.get("webhook-id")||"","webhook-signature":req.headers.get("webhook-signature")||"","webhook-timestamp":req.headers.get("webhook-timestamp")||""}) as any;
+  const verified=await wh.verify(raw,{"webhook-id":req.headers.get("webhook-id")||"","webhook-signature":req.headers.get("webhook-signature")||"","webhook-timestamp":req.headers.get("webhook-timestamp")||""}) as any;
   const id=req.headers.get("webhook-id"); if(!id)return json({error:"Missing webhook id"},400);
   const url=Deno.env.get("SUPABASE_URL")!,secrets=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}"),key=secrets.default||Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
   if(!key)return json({error:"Supabase server key missing"},503);
