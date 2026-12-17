@@ -75,3 +75,17 @@ npm run build
 ## Release note
 
 The application source is connected to the live Supabase project; check the deployment workflow before sharing the public URL.
+
+
+## Advanced modules — integration status
+
+Database migration `certishield_ocr_team_notifications_billing` adds organization invitations, notification preferences and logs, subscription records, billing event storage, and document extraction status. RLS is enabled on all new tables.
+
+Deployed Supabase Edge Functions:
+- `extract-certificate`: authenticated, organization-scoped PDF/JPG/PNG extraction using OpenAI Responses API. Requires the Supabase Edge Function secret `OPENAI_API_KEY`.
+- `invite-organization-member`: authenticated owner/admin invitation flow using Supabase Auth admin invitation. Uses the project server secret inside Edge Functions only.
+- `run-expiry-notifications`: authenticated owner/admin expiry notification runner. Requires `RESEND_API_KEY` (and optionally `RESEND_FROM`) for email; WhatsApp requires `WHATSAPP_ACCESS_TOKEN` and `WHATSAPP_PHONE_NUMBER_ID`.
+
+These functions are deployed, but provider integrations do not send external messages or perform AI extraction until their secrets are configured. The expiry runner still needs a scheduled invocation (e.g. Supabase Cron) after credentials are configured.
+
+Billing database records are prepared, but checkout/webhook integration is not activated. It requires a selected payment provider account and its API/webhook credentials. Do not treat subscriptions as paid/active based on client-side state.
