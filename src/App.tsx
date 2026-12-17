@@ -35,7 +35,8 @@ export default function App(){
    if(!m){setSuppliers([]);setDocs([]);return;}
    const [s,d,tm]=await Promise.all([
     supabase.from('suppliers').select('id,name,country,category,contact_name,contact_email').eq('organization_id',m.organization_id).order('name'),
-    supabase.from('documents').select('id,supplier_id,title,document_type,original_file_name,mime_type,expiry_date,storage_path,review_status,extracted_data,extraction_status,extraction_error,suppliers(name)').eq('organization_id',m.organization_id).order('created_at',{ascending:false})
+    supabase.from('documents').select('id,supplier_id,title,document_type,original_file_name,mime_type,expiry_date,storage_path,review_status,extracted_data,extraction_status,extraction_error,suppliers(name)').eq('organization_id',m.organization_id).order('created_at',{ascending:false}),
+    supabase.from('organization_members').select('user_id,role').eq('organization_id',m.organization_id).order('created_at')
    ]);
    if(s.error)throw s.error;if(d.error)throw d.error;if(tm.error)throw tm.error;setSuppliers((s.data||[]) as Supplier[]);setDocs((d.data||[]) as unknown as Doc[]);setTeamRows(tm.data||[]);
   }catch(e:any){setError(e.message||'Erreur de chargement.')}finally{setLoading(false)}
