@@ -106,3 +106,13 @@ Required Supabase Edge Function secrets:
 Configure a Dodo webhook endpoint to:
 `https://vsfjyeylebjtgvrmmohj.supabase.co/functions/v1/dodo-webhook`
 Subscribe to subscription lifecycle events (at minimum active, renewed, updated, cancelled, expired, failed and on_hold).
+
+
+### Daily notification schedule
+
+A GitHub Actions workflow now triggers the secured `scheduled-expiry-notifications` Supabase function daily at 08:00 UTC. Before it can send anything, configure:
+- Supabase Edge Function secret `CRON_SECRET`
+- GitHub repository Actions secret `CERTISHIELD_CRON_SECRET` with the exact same random value
+- Resend / WhatsApp credentials listed above
+
+The scheduler does not expose credentials in the repository. The workflow will fail closed if its GitHub secret is missing.
