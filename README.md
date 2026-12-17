@@ -70,3 +70,8 @@ npm install
 npm run dev
 npm run build
 ``
+
+
+## Release note
+
+The application source is connected to the live Supabase project; check the deployment workflow before sharing the public URL.
