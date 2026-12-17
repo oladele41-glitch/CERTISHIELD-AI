@@ -1,6 +1,8 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { AlertTriangle, Bell, Building2, CheckCircle2, ChevronDown, Clock3, FileText, Files, LayoutDashboard, LockKeyhole, LogOut, Menu, Plus, Search, ShieldCheck, Trash2, UploadCloud, Users, X } from 'lucide-react';
 import { supabase } from './lib/supabase';
+import './auth.css';
 
 type Tab='overview'|'suppliers'|'documents'|'alerts';
 type Supplier={id:string;name:string;country:string|null;category:string|null;contact_name:string|null;contact_email:string|null};
@@ -10,7 +12,7 @@ const types=['Certificat sanitaire','Certification qualité','HACCP','ISO 22000'
 const days=(d:string|null)=>d?Math.ceil((new Date(d+'T23:59:59').getTime()-Date.now())/86400000):null;
 const status=(d:string|null)=>{const n=days(d);return n===null?'À vérifier':n<0?'Expiré':n<=30?'Expire bientôt':'Valide'};
 const dateText=(d:string|null)=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'Non renseignée';
-function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="field"><span>{label}</span>{children}</label>}
+function Field({label,children}:{label:string;children:ReactNode}){return <label className="field"><span>{label}</span>{children}</label>}
 function Badge({value}:{value:string}){return <span className={'status '+(value==='Valide'?'ok':value==='Expiré'?'bad':'warn')}><i/>{value}</span>}
 export default function App(){
  const [session,setSession]=useState<any>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<'login'|'signup'>('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[authMsg,setAuthMsg]=useState(''),[busy,setBusy]=useState(false);
@@ -73,9 +75,9 @@ export default function App(){
  {docOpen&&<div className="backdrop" onClick={()=>setDocOpen(false)}><form className="modal" onClick={e=>e.stopPropagation()} onSubmit={addDoc}><ModalHead eyebrow="STOCKAGE DOCUMENTAIRE PRIVÉ" title="Ajouter un document" close={()=>setDocOpen(false)}/>{!suppliers.length&&<div className="message error">Ajoutez d’abord un fournisseur.</div>}<Field label="Fournisseur"><select required value={docForm.supplier_id} onChange={e=>setDocForm({...docForm,supplier_id:e.target.value})}><option value="">Choisir un fournisseur</option>{suppliers.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></Field><Field label="Nom du document"><input value={docForm.title} onChange={e=>setDocForm({...docForm,title:e.target.value})} placeholder="Certificat sanitaire 2027"/></Field><Field label="Type de document"><select value={docForm.document_type} onChange={e=>setDocForm({...docForm,document_type:e.target.value})}>{types.map(t=><option key={t}>{t}</option>)}</select></Field><Field label="Date d’expiration"><input type="date" value={docForm.expiry_date} onChange={e=>setDocForm({...docForm,expiry_date:e.target.value})}/></Field><label className="drop"><UploadCloud size={28}/><b>{file?file.name:'Sélectionnez un fichier'}</b><span>PDF, JPG ou PNG · 20 Mo maximum</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required onChange={e=>setFile(e.target.files?.[0]||null)}/><strong>Parcourir les fichiers</strong></label><div className="caution"><LockKeyhole size={15}/> Fichier privé, accessible aux membres autorisés.</div><div className="modalActions"><button type="button" className="secondary" onClick={()=>setDocOpen(false)}>Annuler</button><button className="primary" disabled={busy||!suppliers.length||!file}>{busy?'Envoi sécurisé…':'Envoyer le document'}</button></div></form></div>}
  </div>
 }
-function Metric({icon,label,value,note,tone}:{icon:React.ReactNode;label:string;value:string;note:string;tone:string}){return <div className="metric"><div className={'metricIcon '+tone}>{icon}</div><span>{label}</span><b>{value}</b><small>{note}</small></div>}
+function Metric({icon,label,value,note,tone}:{icon:ReactNode;label:string;value:string;note:string;tone:string}){return <div className="metric"><div className={'metricIcon '+tone}>{icon}</div><span>{label}</span><b>{value}</b><small>{note}</small></div>}
 function Priority({title,desc,status:s}:{title:string;desc:string;status:string}){return <div className="priority"><div className="priorityMark"><AlertTriangle size={16}/></div><div><b>{title}</b><small>{desc}</small></div><span className={'pill '+(s==='Expiré'?'redPill':'yellowPill')}>{s}</span></div>}
 function SupplierTable({suppliers,onDelete}:{suppliers:Supplier[];onDelete:(s:Supplier)=>void}){return <div className="table">{suppliers.length>0&&<div className="tableHead"><span>FOURNISSEUR</span><span>CATÉGORIE</span><span>CONTACT</span><span>ACTION</span></div>}{suppliers.map(s=><div className="tableRow" key={s.id}><div className="supplier"><div className="supplierInitial">{s.name.slice(0,2).toUpperCase()}</div><div><b>{s.name}</b><small>{s.country||'Pays non renseigné'}</small></div></div><span>{s.category||'—'}</span><span>{s.contact_email||s.contact_name||'—'}</span><button className="more" onClick={()=>onDelete(s)} title="Supprimer"><Trash2 size={16}/></button></div>)}{!suppliers.length&&<Empty icon={<Users/>}>Aucun fournisseur enregistré.</Empty>}</div>}
 function SearchBox({value,onChange}:{value:string;onChange:(s:string)=>void}){return <div className="search"><Search size={16}/><input value={value} onChange={e=>onChange(e.target.value)} placeholder="Rechercher..."/></div>}
-function Empty({icon,children}:{icon:React.ReactNode;children:React.ReactNode}){return <div className="empty">{icon}{children}</div>}
+function Empty({icon,children}:{icon:ReactNode;children:ReactNode}){return <div className="empty">{icon}{children}</div>}
 function ModalHead({eyebrow,title,close}:{eyebrow:string;title:string;close:()=>void}){return <div className="modalHead"><div><div className="eyebrow">{eyebrow}</div><h2>{title}</h2></div><button type="button" onClick={close}><X/></button></div>}
